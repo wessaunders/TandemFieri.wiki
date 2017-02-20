@@ -75,5 +75,6 @@ and then once this is set up, logging is exactly the same as in the previous exa
 ```
 //context is the activity context
 LogWriter.log(context, Level.INFO, "User was logged in successfully");
-```
+```  
+There are already several default log handlers in android, such as the **_ConsoleHandler_**, **_FileHandler_**, **_MemoryHandler_**, **_SocketHandler_**, and **_StreamHandler_**, so chances are good a custom log handler isn't even required.
 
