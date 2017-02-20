@@ -13,4 +13,17 @@ The LogWriter class provides a singleton instance that exposes logging capabilit
 _Glad you asked!_
 
 Here are some examples: 
-### Setting the minimum logging level
+### Setting the minimum logging level ###
+The default logging level in android is INFO.  What if we only want to log SEVERE and WARNING entries?  Simple:
+```
+```
+
+### How do I add a new logger? ###
+Imagine that we wanted a new logger that would display all the logging messages that match a certain logging level as Toast messages.  First, create the new logger class:
+```
+```
+
+Notice that we added a custom handler as well, because we wanted to define how the logger would write the messages.  The handler just needs to extend the Handler class:
+```
+```
+
