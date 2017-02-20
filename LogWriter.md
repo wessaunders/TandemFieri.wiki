@@ -22,7 +22,8 @@ LogWriter.setMinimumLoggingLevel(Level.WARNING);
 ```  
 and then to write a logging message:
 ```
-LogWriter.log(_context_, Level._SEVERE_, "Out of drive space again!!!");
+//context is the activity context
+LogWriter.log(context, Level.SEVERE, "Out of drive space again!!!");
 ```  
 
 ### How do I add a new logger? ###
@@ -72,6 +73,7 @@ public class ToastLogHandler extends Handler {
 ```  
 and then once this is set up, logging is exactly the same as in the previous example.  However, this time, the logging message (assuming it has the correct level) would also be displayed as a Toast.  
 ```
-LogWriter.log(_context_, Level._INFO_, "User was logged in successfully");
+//context is the activity context
+LogWriter.log(context, Level.INFO, "User was logged in successfully");
 ```
 
