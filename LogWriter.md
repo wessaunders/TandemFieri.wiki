@@ -28,9 +28,46 @@ LogWriter.log(_context_, Level._SEVERE_, "Out of drive space again!!!");
 ### How do I add a new logger? ###
 Imagine that we wanted a new logger that would display all the logging messages that match a certain logging level as Toast messages.  First, create the new logger class:
 ```
+public class ToastLogger extends Logger {
+    /** 
+     * Default constructor
+     */
+    public ToastLogger() {
+        super("ToastLogger", null);
+
+        //set the logging level of the ToastLogger to Level.INFO
+        setLevel(Level.INFO);
+
+        //create a new log handler
+        //required here because we want our logger to behave differently 
+        ToastLogHandler handler = new ToastLogHandler();
+        handler.setLevel(getLevel());
+        addHandler(handler);
+    }
+}
 ```
 
 Notice that we added a custom handler as well, because we wanted to define how the logger would write the messages.  The handler just needs to extend the Handler class:
 ```
+public class ToastLogHandler extends Handler {
+    @Override
+    public void publish(LogRecord record) {
+        //use the parameter as a way to pass context
+        Context context = (Context)record.getParameters()[0];
+
+        //create the toast message
+        Toast
+            .makeText(context, record.getMessage(), Toast.LENGTH_SHORT)
+            .show();
+    }
+
+    @Override
+    public void flush() {
+    }
+
+    @Override
+    public void close() throws SecurityException {
+    }
+}
 ```
 
