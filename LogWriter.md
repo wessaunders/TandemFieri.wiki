@@ -69,5 +69,9 @@ public class ToastLogHandler extends Handler {
     public void close() throws SecurityException {
     }
 }
+```  
+and then once this is set up, logging is exactly the same as in the previous example.  However, this time, the logging message (assuming it has the correct level) would also be displayed as a Toast.  
+```
+LogWriter.log(_context_, Level._INFO_, "User was logged in successfully");
 ```
 
