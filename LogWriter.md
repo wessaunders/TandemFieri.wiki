@@ -10,7 +10,7 @@ The LogWriter class provides a singleton instance that exposes logging capabilit
 - FINEST (lowest value)
 
 **So how do I use it?**
-Glad you asked!
+_Glad you asked!_
 
 Here are some examples: 
 ### Setting the minimum logging level
