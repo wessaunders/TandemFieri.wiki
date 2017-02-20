@@ -1,0 +1,16 @@
+The LogWriter class provides a singleton instance that exposes logging capabilities.  It considers logging levels (the standard logging levels that are available in android) and allows for a single log entry to be written to multiple logging targets by exposing the ability to add multiple loggers, which in turn can contain handlers that handle the logging messages in different ways.
+
+#### The logging levels that are available in android are (in descending order): ####
+- SEVERE (highest value)
+- WARNING
+- INFO
+- CONFIG
+- FINE
+- FINER
+- FINEST (lowest value)
+
+**So how do I use it?**
+Glad you asked!
+
+Here are some examples: 
+### Setting the minimum logging level
