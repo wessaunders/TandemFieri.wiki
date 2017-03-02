@@ -52,10 +52,20 @@ newVehicle.model = "Diablo";
 
 Assuming we have a variable reference to our concrete repository instance named **_autos_**, the following would add our vehicle to the database at the SportsCar level:
 ```
-autos.add(newVehicle, new String() {"Car", "SportsCar"});
+autos
+    .atNode("Car")
+    .atNode("SportsCar")
+    .add(newVehicle);
 ```
 
-_Notice we didn't need to provide the name of the root node.  This is because the database abstraction layer takes care of that automatically.  It uses the name of the class of the object that is being added to the database as the root node, which in this example is **Vehicle**.  Since that was already taken care of, all that was needed was to provide the child node names._
+_Notice we didn't **need** to provide the name of the root node.  This is because the database abstraction layer takes care of that automatically.  It uses the name of the class of the object that is being added to the database as the root node, which in this example is **Vehicle**.  Since that was already taken care of, all that was needed was to provide the child node names.  However, if we had chosen to, the database abstraction layer would have taken care of it automatically.  So, in our previous example, the following code would add the vehicle at exactly the same node:_  
+```
+autos
+    .atNode("Vehicle")
+    .atNode("Car")
+    .atNode("SportsCar")
+    .add(newVehicle);
+```
 
 ## Searching for records ##
 * **How do I search for a record that is at the root level (has no child nodes)?**  
